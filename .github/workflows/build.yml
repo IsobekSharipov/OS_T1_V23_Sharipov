@@ -1,0 +1,30 @@
+name: Build and test OS Task 1
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Compile all four stages
+        run: bash build.sh
+      - name: Run six input/output tests
+        run: python3 test.py
+      - name: Show generated file sizes
+        run: ls -l hello.c hello.i hello.s hello.o hello
+      - name: Commit compiler outputs for assignment
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f hello.i hello.s hello.o hello main pointer
+          if ! git diff --cached --quiet; then
+            git commit -m "Add GCC four-stage outputs and Linux executables [skip ci]"
+            git push
+          fi
