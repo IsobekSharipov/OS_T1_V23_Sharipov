@@ -1,0 +1,43 @@
+$ ./main
+Matn kiriting:
+SaLOM dunYO
+Katta: SALOM DUNYO
+Kichik: salom dunyo
+Bosh harf: Salom Dunyo
+Exit code: 0
+
+$ ./main
+Matn kiriting:
+  aBC  xYz 123!
+Katta:   ABC  XYZ 123!
+Kichik:   abc  xyz 123!
+Bosh harf:   Abc  Xyz 123!
+Exit code: 0
+
+$ ./main
+Matn kiriting:
+
+Xato: 1-255 belgili ASCII matn kiriting.
+Exit code: 1
+
+$ ./pointer
+Matn kiriting:
+Salom dunyo
+Uzunlik: 11
+Boshlanish: 0x7ffdf7435650
+Oxiri (NUL): 0x7ffdf743565b
+Exit code: 0
+
+$ ./pointer
+Matn kiriting:
+A  B!
+Uzunlik: 5
+Boshlanish: 0x7ffded1e8320
+Oxiri (NUL): 0x7ffded1e8325
+Exit code: 0
+
+$ ./pointer
+Matn kiriting:
+256 ta x belgisi kiritildi
+Xato: 1-255 belgili ASCII matn kiriting.
+Exit code: 1
